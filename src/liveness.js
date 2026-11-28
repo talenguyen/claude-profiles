@@ -3,6 +3,7 @@ const path = require('node:path');
 
 /** True when a process with this pid exists (EPERM still means it exists). */
 function defaultIsAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
   try {
     process.kill(pid, 0);
     return true;
