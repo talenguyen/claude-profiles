@@ -33,7 +33,8 @@ Commands:
                                    Re-link a profile's shared settings, skills,
                                    plugins etc. to the base ~/.claude config
   doctor [<profile>|--all]         Check profiles for broken links, plugins, hooks,
-                                   skills and connectors; exits 1 on warnings
+                                   skills and connectors; prints the platform and
+                                   credential store; exits 1 on warnings
   refresh <profile>                Sign in again for a profile
   remove <profile>                 Remove a profile after confirmation
   help, --help, -h                 Show this help
@@ -639,6 +640,12 @@ async function doctorCommand(args, deps) {
   const print = deps.print;
   const printErr = deps.printErr || defaultPrintErr;
   const profiles = all ? (await deps.registry.list()).map((profile) => profile.name) : [(await deps.registry.get(name)).name];
+
+  if (deps.credentialStore) {
+    print(`platform: ${deps.platform || process.platform}; credential store: ${deps.credentialStore.describe()}`);
+  } else if (deps.credentialStoreError) {
+    print(`platform: ${deps.platform || process.platform}; credential store: unsupported (${deps.credentialStoreError})`);
+  }
 
   let warnings = 0;
   for (const profile of profiles) {
