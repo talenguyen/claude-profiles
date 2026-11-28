@@ -166,7 +166,10 @@ errors are listed in `/plugin`, a bad hook only fails when it runs), so
 The checks run before Claude starts on every `use` launch (including `use --auto`
 and its `--resume`/`--continue` path), and on demand with `doctor` for one
 profile or all of them (the default). Each problem is one `warning: <profile>: ...`
-line on stderr that names the item and the fix. A clean profile prints nothing.
+line on stderr that names the item and the fix. A clean profile prints no warnings. `doctor` also prints one info line,
+`platform: <os>; credential store: <store>` (Keychain on macOS, the
+`.credentials.json` file on Linux, `unsupported` elsewhere); it is not a
+warning and does not change the exit status.
 They only read local files: no network, and `claude` is never started.
 
 | Check | Warns when |

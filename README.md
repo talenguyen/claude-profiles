@@ -98,7 +98,7 @@ Prefer to choose yourself? `claude-profiles use work --resume` launches the
 ## FAQ
 
 **Is my token safe?**
-`claude-profiles` never reads, prints, or logs a token or Keychain item. Claude
+`claude-profiles` never reads, prints, or logs a token, Keychain item, or credentials file. Claude
 Code stores its own credentials inside each profile's isolated config
 directory, and `usage` and `use --auto` ask each profile's own `claude` for its
 numbers. The registry keeps only metadata, in a `0600` file. See
@@ -122,8 +122,17 @@ No. It picks once, at launch. When a session ends on a limit, run
 `claude-profiles use --auto --continue` in the same folder.
 
 **What platforms work?**
-macOS (tested). Linux and Windows are untested: the unit tests run on Linux in
-CI, but real login and launch flows have only been checked on macOS.
+- **macOS**: supported and tested by the maintainer. Credentials live in the
+  macOS Keychain.
+- **Linux**: supported. Claude Code keeps its login in
+  `$CLAUDE_CONFIG_DIR/.credentials.json` (inside each profile's isolated config
+  dir), and `claude-profiles` uses that same file store: mode `0600`, directory
+  `0700`, atomic replace. It is unit-tested with fakes and temp dirs; a real
+  Claude login on Linux has **not** been verified yet.
+- **Windows**: not supported and untested.
+
+`claude-profiles doctor` prints the platform and the credential store in use.
+Details: [docs/security.md](docs/security.md).
 
 **Where do the details live?**
 [docs/commands.md](docs/commands.md) (every command),

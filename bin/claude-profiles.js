@@ -74,10 +74,25 @@ async function buildDependencies({ home = os.homedir() } = {}) {
 
   const registry = createRegistry({ configHome });
   const keychain = createKeychain({ runSecurity });
+  const { createCredentialStore } = require('../src/credential-store.js');
+  let credentialStore = null;
+  let credentialStoreError = null;
+  try {
+    credentialStore = createCredentialStore({
+      platform: process.platform,
+      runSecurity,
+      resolveConfigDir: (service) => path.join(profilesConfigDir, String(service).replace(/^Claude Profiles: /, ''))
+    });
+  } catch (err) {
+    credentialStoreError = err.message;
+  }
 
   return {
     registry,
     keychain,
+    credentialStore,
+    credentialStoreError,
+    platform: process.platform,
     spawnInteractive,
     promptHidden,
     resolveClaude,
