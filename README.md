@@ -39,26 +39,44 @@ the conversation you were in.
 
 ## Quick start
 
-Requires Node 23.11 or newer and the `claude` CLI on your `PATH`.
+You need Node 23.11 or newer (`node --version` to check) and the `claude` CLI
+on your `PATH`. About 5 minutes end to end.
 
-1. Install:
+1. Install, then confirm it is on your `PATH` (prints the command list):
 
    ```sh
    git clone https://github.com/talenguyen/claude-profiles.git
    cd claude-profiles && npm install -g .
+   claude-profiles help
    ```
 
-2. Add each account. A browser opens for Claude's normal login:
+2. Add your first account. A browser opens for Claude's normal login; the
+   command prints nothing when it finishes. `--tier` is optional; valid tiers
+   are in [auto-mode.md](docs/auto-mode.md).
 
    ```sh
-   claude-profiles add work --tier team-premium
+   claude-profiles add work --tier pro
+   ```
+
+3. Check it worked:
+
+   ```sh
+   claude-profiles list
+   ```
+
+   ```text
+   work: present
+   ```
+
+   `missing` means the login did not finish. Run `claude-profiles remove work`
+   and add it again, or run `claude-profiles doctor work` to see what is wrong.
+
+4. Next, add a second account and let it pick for you:
+
+   ```sh
    claude-profiles add personal --tier pro
-   ```
-
-3. Launch on whichever account has the most room:
-
-   ```sh
-   claude-profiles use --auto
+   claude-profiles usage        # table of each profile's usage and capacity
+   claude-profiles use --auto   # launch on the one with the most room
    ```
 
 Prefer to choose yourself? `claude-profiles use work --resume` launches the
